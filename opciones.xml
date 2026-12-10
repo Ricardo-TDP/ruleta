@@ -6,6 +6,6 @@
     <opcion nombre="¿Tipo de juego?" color="#96CEB4">¿Tipo de juego?</opcion>
     <opcion nombre="¿Nivel de juego?" color="#FFEAA7">¿Nivel de juego?</opcion>
     <opcion nombre="¿Peso?" color="#DDA0DD">¿Peso?</opcion>
-    <opcion nombre="¿Nombre de la pala?" color="#98D8C8">A¿Nombre de la pala?</opcion>
+    <opcion nombre="¿Nombre de la pala?" color="#98D8C8">¿Nombre de la pala?</opcion>
     <opcion nombre="¿Colección del jugador?" color="#F7DC6F">¿Colección del jugador?</opcion>
 </ruleta>
