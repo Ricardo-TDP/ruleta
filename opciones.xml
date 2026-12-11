@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ruleta>
-    <opcion nombre="¿Balance?" color="#FF6B6B">¿Balance?</opcion>
-    <opcion nombre="¿Material de las caras?" color="#4ECDC4">¿Material?</opcion>
-    <opcion nombre="¿Forma?" color="#45B7D1">¿Forma?</opcion>
-    <opcion nombre="¿Tipo de juego?" color="#96CEB4">¿Tipo?</opcion>
-    <opcion nombre="¿Nivel de juego?" color="#FFEAA7">¿Nivel?</opcion>
-    <opcion nombre="¿Peso?" color="#DDA0DD">¿Peso?</opcion>
-    <opcion nombre="¿Nombre de la pala?" color="#98D8C8">¿Nombre?</opcion>
-    <opcion nombre="¿Colección del jugador?" color="#F7DC6F">¿Colección?</opcion>
+<opcion nombre="¿Balance?" color="#c0392b">¿Balance?</opcion>
+<opcion nombre="¿Material de las caras?" color="#1e5631">¿Material?</opcion>
+<opcion nombre="¿Forma?" color="#d4af37">¿Forma?</opcion>
+<opcion nombre="¿Tipo de juego?" color="#27ae60">¿Tipo?</opcion>
+<opcion nombre="¿Nivel de juego?" color="#b02a2a">¿Nivel?</opcion>
+<opcion nombre="¿Peso?" color="#145a32">¿Peso?</opcion>
+<opcion nombre="¿Nombre de la pala?" color="#e74c3c">¿Nombre?</opcion>
+<opcion nombre="¿Colección del jugador?" color="#2ecc71">¿Colección?</opcion>
 </ruleta>
