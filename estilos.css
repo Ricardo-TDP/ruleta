@@ -1,4 +1,4 @@
-/* Estilos Generales */
+/* ===== Estilos Generales - Tema Navidad Clásica ===== */
 * {
     margin: 0;
     padding: 0;
@@ -7,13 +7,42 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    background: radial-gradient(circle at 50% 0%, #1e5631 0%, #0d2b1a 45%, #1a0505 100%);
+    background-attachment: fixed;
     min-height: 100vh;
-    color: #fff;
+    color: #fff8e7;
+    overflow-x: hidden;
 }
 
-/* Contenedor Principal */
+/* ===== Nieve cayendo (decorativa) ===== */
+.nieve {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+.nieve span {
+    position: absolute;
+    top: -10%;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+    font-size: 1.4rem;
+    animation: caer linear infinite;
+}
+@keyframes caer {
+    0%   { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+}
+
+/* ===== Contenedor Principal ===== */
 .contenedor-principal {
+    position: relative;
+    z-index: 2;
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
@@ -22,28 +51,31 @@ body {
     flex-direction: column;
 }
 
-/* Encabezado */
+/* ===== Encabezado ===== */
 .encabezado {
     text-align: center;
     padding: 30px 20px;
 }
-
 .encabezado h1 {
-    font-size: 3rem;
-    background: linear-gradient(90deg, #f39c12, #e74c3c, #9b59b6, #3498db);
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 3.6rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ffd700, #fff8e7, #ffd700, #f1c40f);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin-bottom: 10px;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    text-shadow: 0 0 25px rgba(241, 196, 15, 0.5);
+    letter-spacing: 2px;
 }
-
 .subtitulo {
-    font-size: 1.2rem;
-    color: #bdc3c7;
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.7rem;
+    color: #a8e6cf;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
-/* Contenido de la Ruleta */
+/* ===== Contenido de la Ruleta ===== */
 .contenido-ruleta {
     flex: 1;
     display: flex;
@@ -54,170 +86,203 @@ body {
     padding: 20px;
 }
 
-/* Contenedor de la Ruleta */
+/* ===== Contenedor de la Ruleta ===== */
 .ruleta-contenedor {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding: 25px;
 }
 
-/* Flecha Ganadora */
+/* ===== Guirnalda de luces (halo giratorio multicolor) ===== */
+.guirnalda {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 560px;
+    height: 560px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+.guirnalda::before {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #ff4d4d, #ffd93d, #6bff6b, #4dc3ff,
+        #ff6bd6, #ffd93d, #ff4d4d
+    );
+    filter: blur(9px);
+    opacity: 0.85;
+    animation: girarLuces 9s linear infinite;
+}
+.guirnalda::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 78%, #0d2b1a 80%);
+}
+@keyframes girarLuces {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* ===== Flecha / Puntero Ganador (estrella) ===== */
 .flecha-ganadora {
-    font-size: 40px;
-    color: #e74c3c;
-    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    font-size: 46px;
+    color: #ffd700;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.9), 0 4px 8px rgba(0, 0, 0, 0.6);
     z-index: 10;
     position: absolute;
-    top: -10px;
+    top: 8px;
     left: 50%;
     transform: translateX(-50%);
     animation: parpadeo 1s ease-in-out infinite;
 }
-
 @keyframes parpadeo {
     0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
-    50% { opacity: 0.7; transform: translateX(-50%) scale(1.1); }
+    50% { opacity: 0.75; transform: translateX(-50%) scale(1.12); }
 }
 
-/* Canvas de la Ruleta */
+/* ===== Canvas de la Ruleta ===== */
 #ruletaCanvas {
+    position: relative;
+    z-index: 1;
     border-radius: 50%;
-    box-shadow: 
-        0 0 0 10px rgba(255, 255, 255, 0.1),
-        0 0 0 20px rgba(243, 156, 18, 0.3),
-        0 0 50px rgba(243, 156, 18, 0.4),
-        inset 0 0 20px rgba(0, 0, 0, 0.3);
+    box-shadow:
+        0 0 0 12px #d4af37,
+        0 0 0 16px #8b6914,
+        0 0 40px rgba(241, 196, 15, 0.6),
+        inset 0 0 25px rgba(0, 0, 0, 0.4);
     transition: box-shadow 0.3s ease;
 }
-
 #ruletaCanvas:hover {
-    box-shadow: 
-        0 0 0 10px rgba(255, 255, 255, 0.15),
-        0 0 0 20px rgba(243, 156, 18, 0.4),
-        0 0 60px rgba(243, 156, 18, 0.5),
-        inset 0 0 20px rgba(0, 0, 0, 0.3);
+    box-shadow:
+        0 0 0 12px #f1c40f,
+        0 0 0 16px #b8860b,
+        0 0 60px rgba(241, 196, 15, 0.8),
+        inset 0 0 25px rgba(0, 0, 0, 0.4);
 }
 
-/* Botón Central de la Ruleta */
+/* ===== Botón Central ===== */
 .btn-central {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 70px;
-    height: 70px;
+    width: 78px;
+    height: 78px;
     border-radius: 50%;
-    border: 4px solid #f39c12;
-    background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
+    border: 4px solid #d4af37;
+    background: radial-gradient(circle at 35% 30%, #e74c3c 0%, #b02a2a 60%, #7d1a1a 100%);
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    box-shadow: 
-        0 4px 15px rgba(0, 0, 0, 0.3),
-        inset 0 2px 10px rgba(255, 255, 255, 0.8);
+    box-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.5),
+        inset 0 2px 10px rgba(255, 255, 255, 0.35);
     transition: all 0.3s ease;
     z-index: 5;
 }
-
 .btn-central:hover:not(:disabled) {
     transform: translate(-50%, -50%) scale(1.1);
-    box-shadow: 
-        0 6px 25px rgba(243, 156, 18, 0.5),
-        inset 0 2px 10px rgba(255, 255, 255, 0.8);
+    box-shadow:
+        0 6px 28px rgba(241, 196, 15, 0.7),
+        inset 0 2px 10px rgba(255, 255, 255, 0.4);
 }
-
 .btn-central:active:not(:disabled) {
     transform: translate(-50%, -50%) scale(0.95);
 }
-
 .btn-central:disabled {
     cursor: not-allowed;
-    opacity: 0.7;
+    opacity: 0.75;
 }
-
 .btn-central.girando {
     animation: pulsarCentral 0.5s ease-in-out infinite;
 }
-
 @keyframes pulsarCentral {
     0%, 100% { transform: translate(-50%, -50%) scale(1); }
-    50% { transform: translate(-50%, -50%) scale(1.05); }
+    50% { transform: translate(-50%, -50%) scale(1.06); }
 }
-
 .texto-suerte {
-    font-size: 14px;
-    font-weight: bold;
-    color: #2c3e50;
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff8e7;
     text-transform: uppercase;
     letter-spacing: 1px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
-
 .texto-click {
     font-size: 10px;
-    color: #e74c3c;
+    color: #ffd700;
     text-transform: uppercase;
     margin-top: 2px;
+    font-weight: bold;
 }
 
-/* Panel de Control */
+/* ===== Panel de Control ===== */
 .panel-control {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 20px;
 }
-
 .info-carga {
-    padding: 10px 20px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
+    padding: 10px 22px;
+    background: rgba(255, 248, 231, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 22px;
     font-size: 0.9rem;
-    color: #bdc3c7;
+    color: #fff8e7;
 }
-
 .info-carga.exito {
-    background: rgba(46, 204, 113, 0.2);
-    color: #2ecc71;
+    background: rgba(39, 174, 96, 0.25);
+    color: #a8e6cf;
+    border-color: rgba(46, 204, 113, 0.6);
 }
-
 .info-carga.error {
-    background: rgba(231, 76, 60, 0.2);
-    color: #e74c3c;
+    background: rgba(231, 76, 60, 0.25);
+    color: #ff8a80;
+    border-color: rgba(231, 76, 60, 0.6);
 }
 
-/* Botones */
+/* ===== Botones ===== */
 .btn-recargar {
     padding: 15px 40px;
-    font-size: 1rem;
-    border: none;
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: 2px solid #d4af37;
     border-radius: 50px;
     cursor: pointer;
     transition: all 0.3s ease;
     display: flex;
     align-items: center;
     gap: 10px;
-    font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 1px;
-    background: rgba(255, 255, 255, 0.1);
-    color: white;
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, #1e5631, #145a32);
+    color: #fff8e7;
 }
-
 .btn-recargar:hover {
-    background: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.5);
+    background: linear-gradient(135deg, #27ae60, #1e5631);
+    border-color: #ffd700;
     transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(241, 196, 15, 0.4);
 }
-
 .icono-recargar {
     font-size: 1.2rem;
 }
 
-/* Modal */
+/* ===== Modal ===== */
 .modal {
     display: none;
     position: fixed;
@@ -225,155 +290,112 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(13, 43, 26, 0.85);
     justify-content: center;
     align-items: center;
     z-index: 1000;
     animation: fadeIn 0.3s ease;
 }
-
 .modal.mostrar {
     display: flex;
 }
-
 @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }
 }
-
 .modal-contenido {
-    background: linear-gradient(135deg, #2c3e50, #34495e);
-    border-radius: 20px;
+    background: linear-gradient(135deg, #7d1a1a, #b02a2a);
+    border-radius: 22px;
     padding: 40px;
     text-align: center;
     max-width: 500px;
     width: 90%;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 4px #d4af37;
     animation: slideUp 0.3s ease;
-    border: 2px solid rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 215, 0, 0.5);
 }
-
 @keyframes slideUp {
-    from { 
-        opacity: 0;
-        transform: translateY(50px);
-    }
-    to { 
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(50px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
-
 .modal-header h2 {
-    font-size: 2rem;
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 2.4rem;
     margin-bottom: 20px;
-    background: linear-gradient(90deg, #f39c12, #e74c3c);
+    background: linear-gradient(90deg, #ffd700, #fff8e7, #ffd700);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
-
 .modal-body {
     margin: 30px 0;
 }
-
 .texto-ganador {
     font-size: 1.2rem;
-    color: #bdc3c7;
+    color: #a8e6cf;
     margin-bottom: 15px;
 }
-
 .nombre-ganador {
-    font-size: 2.5rem;
-    font-weight: bold;
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 2.6rem;
+    font-weight: 700;
     margin: 20px 0;
     padding: 20px;
-    background: linear-gradient(135deg, rgba(243, 156, 18, 0.2), rgba(231, 76, 60, 0.2));
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 248, 231, 0.15));
     border-radius: 15px;
-    border: 2px solid rgba(243, 156, 18, 0.5);
+    border: 2px solid rgba(255, 215, 0, 0.7);
     animation: celebrate 0.5s ease infinite;
 }
-
 @keyframes celebrate {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.02); }
 }
-
 .detalle-ganador {
     font-size: 1.1rem;
-    color: #95a5a6;
+    color: #fff8e7;
 }
-
 .modal-footer {
     margin-top: 30px;
 }
-
 .btn-cerrar {
-    background: linear-gradient(135deg, #27ae60, #2ecc71);
-    color: white;
-    padding: 12px 30px;
-    font-size: 1rem;
-    border: none;
+    background: linear-gradient(135deg, #1e5631, #27ae60);
+    color: #fff8e7;
+    padding: 12px 34px;
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 1.3rem;
+    font-weight: 700;
+    border: 2px solid #d4af37;
     border-radius: 50px;
     cursor: pointer;
-    font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 1px;
     transition: all 0.3s ease;
     margin: 0 auto;
 }
-
 .btn-cerrar:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+    box-shadow: 0 4px 18px rgba(46, 204, 113, 0.5);
 }
 
-/* Pie de Página */
+/* ===== Pie de Página ===== */
 .pie-pagina {
     text-align: center;
     padding: 20px;
-    color: #7f8c8d;
+    color: #d4af37;
     font-size: 0.9rem;
 }
 
-/* Responsive */
+/* ===== Responsive ===== */
 @media (max-width: 600px) {
-    .encabezado h1 {
-        font-size: 2rem;
-    }
-
-    #ruletaCanvas {
-        width: 300px;
-        height: 300px;
-    }
-
-    .flecha-ganadora {
-        font-size: 30px;
-    }
-
-    .btn-central {
-        width: 55px;
-        height: 55px;
-    }
-
-    .texto-suerte {
-        font-size: 11px;
-    }
-
-    .texto-click {
-        font-size: 8px;
-    }
-
-    .btn-recargar {
-        padding: 12px 25px;
-        font-size: 0.9rem;
-    }
-
-    .nombre-ganador {
-        font-size: 1.8rem;
-    }
-
-    .modal-contenido {
-        padding: 25px;
-    }
+    .encabezado h1 { font-size: 2.4rem; }
+    .subtitulo { font-size: 1.3rem; }
+    #ruletaCanvas { width: 300px; height: 300px; }
+    .guirnalda { width: 340px; height: 340px; }
+    .flecha-ganadora { font-size: 34px; }
+    .btn-central { width: 60px; height: 60px; }
+    .texto-suerte { font-size: 13px; }
+    .texto-click { font-size: 8px; }
+    .btn-recargar { padding: 12px 25px; font-size: 1rem; }
+    .nombre-ganador { font-size: 2rem; }
+    .modal-contenido { padding: 25px; }
 }
