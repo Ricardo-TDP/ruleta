@@ -3,20 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ruleta de la Suerte</title>
+    <title>Ruleta Navideña de la Suerte</title>
+    <!-- Fuentes navideñas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Great+Vibes&family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+
+    <!-- Capa decorativa de nieve (solo CSS, no afecta la lógica) -->
+    <div class="nieve" aria-hidden="true">
+        <span style="left:5%; animation-duration:11s;">❄</span>
+        <span style="left:15%; animation-duration:9s; animation-delay:-3s;">❅</span>
+        <span style="left:25%; animation-duration:13s; animation-delay:-6s;">❆</span>
+        <span style="left:35%; animation-duration:10s; animation-delay:-2s;">❄</span>
+        <span style="left:45%; animation-duration:12s; animation-delay:-5s;">❅</span>
+        <span style="left:55%; animation-duration:9s; animation-delay:-1s;">❆</span>
+        <span style="left:65%; animation-duration:14s; animation-delay:-7s;">❄</span>
+        <span style="left:75%; animation-duration:10s; animation-delay:-4s;">❅</span>
+        <span style="left:85%; animation-duration:12s; animation-delay:-2s;">❆</span>
+        <span style="left:95%; animation-duration:11s; animation-delay:-6s;">❄</span>
+    </div>
+
     <div class="contenedor-principal">
         <header class="encabezado">
-            <h1>🎰 Ruleta de la Suerte</h1>
-            <p class="subtitulo">Gira para ganar!!</p>
+            <h1>🎄 Ruleta Navideña 🎄</h1>
+            <p class="subtitulo">¡Gira la ruleta y descubre tu premio de estas fiestas!</p>
         </header>
 
-        <div class="contenido-ruleta">
+        <main class="contenido-ruleta">
             <div class="ruleta-contenedor">
-                <div class="flecha-ganadora">▼</div>
+                <!-- Guirnalda de luces (decoración CSS) -->
+                <div class="guirnalda" aria-hidden="true"></div>
+                <!-- Puntero estrella -->
+                <div class="flecha-ganadora">⭐</div>
+                <!-- Canvas de la ruleta -->
                 <canvas id="ruletaCanvas" width="500" height="500"></canvas>
+                <!-- Botón central -->
                 <button id="btnCentral" class="btn-central" disabled>
                     <span class="texto-suerte">SUERTE</span>
                     <span class="texto-click">¡CLICK!</span>
@@ -24,35 +48,34 @@
             </div>
 
             <div class="panel-control">
-                <div class="info-carga">
-                    <span id="estadoCarga">Cargando opciones...</span>
-                </div>
+                <div id="estadoCarga" class="info-carga">🔄 Cargando opciones...</div>
                 <button id="btnRecargar" class="btn-recargar">
                     <span class="icono-recargar">🔄</span>
                     Recargar XML
                 </button>
             </div>
-        </div>
-
-        <div id="modalResultado" class="modal">
-            <div class="modal-contenido">
-                <div class="modal-header">
-                    <h2>🎉 ¡Adivina!</h2>
-                </div>
-                <div class="modal-body">
-                    <p class="texto-ganador">La suerte ha elegido:</p>
-                    <div id="nombreGanador" class="nombre-ganador"></div>
-                    <div id="detalleGanador" class="detalle-ganador"></div>
-                </div>
-                <div class="modal-footer">
-                    <button id="btnCerrarModal" class="btn-cerrar">Aceptar</button>
-                </div>
-            </div>
-        </div>
+        </main>
 
         <footer class="pie-pagina">
-            <p>Desarrollado por Ricardo Moacyr</p>
+            <p>Desarrollado por Ricardo Moacyr · 🎁 Feliz Navidad</p>
         </footer>
+    </div>
+
+    <!-- Modal de resultado -->
+    <div id="modalResultado" class="modal">
+        <div class="modal-contenido">
+            <div class="modal-header">
+                <h2>🎉 ¡Feliz Navidad! 🎉</h2>
+            </div>
+            <div class="modal-body">
+                <p class="texto-ganador">La suerte ha elegido:</p>
+                <p id="nombreGanador" class="nombre-ganador"></p>
+                <p id="detalleGanador" class="detalle-ganador"></p>
+            </div>
+            <div class="modal-footer">
+                <button id="btnCerrarModal" class="btn-cerrar">Aceptar</button>
+            </div>
+        </div>
     </div>
 
     <script src="ruleta.js"></script>
